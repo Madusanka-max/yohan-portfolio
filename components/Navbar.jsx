@@ -61,6 +61,7 @@ export default function Navbar() {
             >
               CONTACT ME
             </button>
+            <ThemeToggle />
           </div>
         </div>
       </div>
