@@ -12,10 +12,10 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-6xl mx-auto px-4">
+    <section id="skills" className="py-12 md:py-20 bg-white dark:bg-gray-900">
+      <div className="max-w-6xl mx-auto px-4 md:px-6">
         <motion.h2 
-          className="text-4xl font-bold text-center mb-16 text-gray-900 dark:text-white"
+          className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-16 text-gray-900 dark:text-white"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}

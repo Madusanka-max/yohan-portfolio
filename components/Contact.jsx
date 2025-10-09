@@ -41,10 +41,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-gray-900">
-      <div className="max-w-6xl mx-auto px-4">
+    <section id="contact" className="py-12 md:py-20 bg-white dark:bg-gray-900">
+      <div className="max-w-6xl mx-auto px-4 md:px-6">
         <motion.h2 
-          className="text-4xl font-bold text-center mb-16 text-gray-900 dark:text-white"
+          className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-16 text-gray-900 dark:text-white"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -52,15 +52,15 @@ export default function Contact() {
         >
           Get In Touch
         </motion.h2>
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Let's Connect</h3>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-8">
+            <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-900 dark:text-white">Let's Connect</h3>
+            <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-6 md:mb-8">
               I'm always open to discussing new opportunities, collaborations, 
               or simply connecting with fellow professionals in the industry.
             </p>
@@ -70,7 +70,7 @@ export default function Contact() {
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
                 </svg>
-                <span className="text-gray-700 dark:text-gray-300">yohan.rodrigo@example.com</span>
+                <span className="text-gray-700 dark:text-gray-300">yohan.chathu01@gmail.com</span>
               </div>
               <div className="flex items-center">
                 <svg className="w-6 h-6 text-accent-light dark:text-accent-dark mr-4" fill="currentColor" viewBox="0 0 20 20">
