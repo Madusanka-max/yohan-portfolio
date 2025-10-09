@@ -23,12 +23,11 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      // Replace with your EmailJS service ID, template ID, and user ID
       await emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
         formData,
-        'YOUR_USER_ID'
+        process.env.NEXT_PUBLIC_EMAILJS_USER_ID
       );
       setSubmitStatus('success');
       setFormData({ name: '', email: '', message: '' });
