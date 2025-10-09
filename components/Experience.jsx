@@ -3,24 +3,43 @@ import { staggerContainer, staggerChild } from '../utils/motionVariants';
 
 export default function Experience() {
   const experiences = [
-    {
-      title: "Senior Audit Project Manager",
-      company: "KPMG Maldives",
-      period: "2021 - Present",
-      description: "Leading audit teams and managing complex financial audits for major clients across various industries."
-    },
-    {
-      title: "Audit Manager",
-      company: "KPMG Maldives",
-      period: "2019 - 2021",
-      description: "Managed audit engagements and supervised junior staff while ensuring quality deliverables."
-    },
-    {
-      title: "Senior Auditor",
-      company: "KPMG Maldives",
-      period: "2017 - 2019",
-      description: "Conducted detailed financial audits and risk assessments for diverse client portfolios."
-    }
+
+  {
+    "title": "Audit Project Manager",
+    "company": "KPMG Maldives",
+    "period": "Apr 2023 – Present",
+    "description": "Develop and execute comprehensive audit plans, set scopes, and timelines. Lead audit teams, conduct risk assessments, and perform substantive testing. Coordinate with the Information Risk Management team and other departments. Maintain regular client communication and present audit findings and recommendations. Mentor and develop team members while ensuring adherence to KPMG’s methodologies and maintaining high audit quality."
+  },
+  {
+    "title": "Audit Supervisor",
+    "company": "Ernst and Young Sri Lanka",
+    "period": "May 2022 – Apr 2023",
+    "description": "Oversee audit engagements to ensure efficiency and adherence to professional standards. Develop audit plans and supervise fieldwork to ensure effective execution. Lead and mentor audit teams, ensuring task allocation and quality compliance. Serve as the primary client contact, effectively communicating audit findings and recommendations. Ensure quality control by reviewing documentation for accuracy and compliance."
+  },
+  {
+    "title": "Audit Supervisor",
+    "company": "Ernst and Young Sri Lanka",
+    "period": "Oct 2021 – May 2022",
+    "description": "Led and supervised audit teams in planning, execution, and completion of audits across various industries. Served as the primary point of contact, ensuring clear communication and effectively addressing client concerns. Conducted detailed financial analysis, internal control evaluations, and substantive testing to detect control weaknesses and financial irregularities. Prepared and presented audit findings and recommendations to clients, management, and senior executives."
+  },
+  {
+    "title": "Senior Accountant",
+    "company": "Ernst and Young Sri Lanka",
+    "period": "Sep 2020 – Oct 2021",
+    "description": "Lead and manage audit engagements, ensuring compliance with professional standards and regulatory requirements. Develop and implement detailed audit plans, ensuring timely execution and quality control. Communicate audit findings, recommendations, and improvements to clients, maintaining strong client relationships."
+  },
+  {
+    "title": "Audit Senior",
+    "company": "Ernst and Young Sri Lanka",
+    "period": "Nov 2019 – Sep 2020",
+    "description": "Supervised and reviewed the work of junior staff, providing on-the-job training and performance feedback. Coordinated with clients to gather audit evidence, clarify issues, and deliver audit updates. Performed substantive and analytical procedures on financial statements and critical areas such as revenue, receivables, and provisions. Evaluated internal controls and provided recommendations for process improvements and risk mitigation."
+  },
+  {
+    "title": "Audit Junior",
+    "company": "Ernst and Young Sri Lanka",
+    "period": "Feb 2019 – Nov 2019",
+    "description": "Assisted in planning and performing audit engagements under the supervision of seniors, ensuring timely completion of assigned tasks. Supported the team in gathering audit evidence through client coordination and reviewing supporting documentation for accuracy and completeness. Communicated with clients to resolve basic audit queries and assisted in follow-up for pending information. Supported seniors in finalizing audit deliverables and preparing management letters highlighting control weaknesses and recommendations."
+  }
   ];
 
   return (
