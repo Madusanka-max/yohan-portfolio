@@ -44,7 +44,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <img 
-              src="/YohanChathuranga.png" 
+              src="/YohanChathuranga.webp" 
               alt="Yohan Rodrigo" 
               className="w-full h-full object-cover"
               onError={(e) => {
@@ -129,7 +129,7 @@ export default function Hero() {
               variants={staggerChild}
               className="text-6xl font-bold text-black dark:text-white mb-6 leading-tight"
             >
-              Yohan Rodrigo
+              Yohan Chathuranga Rodrigo
             </motion.h1>
             <motion.p 
               variants={staggerChild}
@@ -167,9 +167,9 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <img 
-              src="/YohanChathuranga.png" 
+              src="/YohanChathuranga.webp" 
               alt="Yohan Rodrigo" 
-              className="h-screen w-auto object-cover"
+              className="h-screen w-auto object-cover scale-x-[-1]"
               onError={(e) => {
                 e.target.style.display = 'none';
                 e.target.nextSibling.style.display = 'flex';
