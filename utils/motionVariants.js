@@ -17,14 +17,35 @@ export const zoomIn = {
 };
 
 export const staggerContainer = {
+  initial: {},
   animate: {
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: 0.2,
+      delayChildren: 0.1
+    }
+  }
+};
+
+export const staggerContainerReverse = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.1,
+      staggerDirection: -1
     }
   }
 };
 
 export const staggerChild = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 }
+  initial: { opacity: 0, y: 50, scale: 0.9 },
+  animate: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut"
+    }
+  }
 };

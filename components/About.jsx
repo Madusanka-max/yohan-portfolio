@@ -8,8 +8,9 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
+          whileNotInView={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          viewport={{ amount: 0.2 }}
         >
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-16 text-gray-900 dark:text-white">About Me</h2>
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">

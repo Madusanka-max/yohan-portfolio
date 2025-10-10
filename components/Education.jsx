@@ -1,7 +1,21 @@
 import { motion } from 'framer-motion';
-import { staggerContainer, staggerChild } from '../utils/motionVariants';
+import { useState, useEffect } from 'react';
+import { staggerContainer, staggerContainerReverse, staggerChild } from '../utils/motionVariants';
 
 export default function Education() {
+  const [scrollDirection, setScrollDirection] = useState('down');
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setScrollDirection(currentScrollY > lastScrollY ? 'down' : 'up');
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
   const education = [
     {
       degree: "Bachelor of Commerce (Accounting)",
@@ -31,8 +45,9 @@ export default function Education() {
           className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-16 text-gray-900 dark:text-white"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
+          whileNotInView={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          viewport={{ amount: 0.2 }}
         >
           Education & Certifications
         </motion.h2>
@@ -40,16 +55,18 @@ export default function Education() {
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
+            whileNotInView={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            viewport={{ amount: 0.2 }}
           >
             <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-gray-900 dark:text-white">Education</h3>
             <motion.div 
               className="space-y-6"
-              variants={staggerContainer}
+              variants={scrollDirection === 'down' ? staggerContainer : staggerContainerReverse}
               initial="initial"
               whileInView="animate"
-              viewport={{ once: true }}
+              whileNotInView="initial"
+              viewport={{ amount: 0.2 }}
             >
               {education.map((edu, index) => (
                 <motion.div 
@@ -69,16 +86,18 @@ export default function Education() {
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
+            whileNotInView={{ opacity: 0, x: 50 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            viewport={{ amount: 0.2 }}
           >
             <h3 className="text-xl md:text-2xl font-bold mb-6 md:mb-8 text-gray-900 dark:text-white">Certifications</h3>
             <motion.div 
               className="grid gap-4"
-              variants={staggerContainer}
+              variants={scrollDirection === 'down' ? staggerContainer : staggerContainerReverse}
               initial="initial"
               whileInView="animate"
-              viewport={{ once: true }}
+              whileNotInView="initial"
+              viewport={{ amount: 0.2 }}
             >
               {certifications.map((cert, index) => (
                 <motion.div 

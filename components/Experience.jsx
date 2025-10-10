@@ -1,7 +1,36 @@
-import { motion } from 'framer-motion';
-import { staggerContainer, staggerChild } from '../utils/motionVariants';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
 
 export default function Experience() {
+  const [visibleIndex, setVisibleIndex] = useState(0);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const experienceSection = document.getElementById('experience');
+      
+      if (experienceSection) {
+        const rect = experienceSection.getBoundingClientRect();
+        const sectionHeight = rect.height;
+        const scrollProgress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (sectionHeight + window.innerHeight)));
+        const newIndex = Math.floor(scrollProgress * experiences.length);
+        
+        if (currentScrollY > lastScrollY) {
+          // Scrolling down
+          setVisibleIndex(Math.min(experiences.length - 1, newIndex));
+        } else {
+          // Scrolling up
+          setVisibleIndex(Math.max(0, experiences.length - 1 - newIndex));
+        }
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
   const experiences = [
 
   {
@@ -54,20 +83,34 @@ export default function Experience() {
         >
           Experience
         </motion.h2>
-        <motion.div 
-          className="relative"
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-        >
+        <div className="relative">
           <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-accent-light dark:bg-accent-dark"></div>
           <div className="md:hidden absolute left-6 w-1 h-full bg-accent-light dark:bg-accent-dark"></div>
           
           {experiences.map((exp, index) => (
             <motion.div 
               key={index}
-              variants={staggerChild}
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              animate={{ 
+                opacity: index === visibleIndex ? 1 : 0.3,
+                y: index === visibleIndex ? 0 : 50,
+                scale: index === visibleIndex ? 1 : 0.9,
+                filter: index === visibleIndex ? 'blur(0px)' : 'blur(4px)'
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                filter: 'blur(0px)'
+              }}
+              whileNotInView={{
+                opacity: 0,
+                y: 50,
+                scale: 0.9,
+                filter: 'blur(4px)'
+              }}
+              viewport={{ amount: 0.25 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
               className="relative mb-8 md:mb-12"
             >
               <div className="md:hidden w-full pl-16">
@@ -93,7 +136,7 @@ export default function Experience() {
               <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-accent-light dark:bg-accent-dark rounded-full border-4 border-white dark:border-gray-800"></div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -46,8 +46,9 @@ export default function Contact() {
           className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-16 text-gray-900 dark:text-white"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
+          whileNotInView={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          viewport={{ amount: 0.2 }}
         >
           Get In Touch
         </motion.h2>
@@ -55,8 +56,9 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
+            whileNotInView={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            viewport={{ amount: 0.2 }}
           >
             <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-900 dark:text-white">Let's Connect</h3>
             <p className="text-base md:text-lg text-gray-700 dark:text-gray-300 mb-6 md:mb-8">
@@ -85,8 +87,9 @@ export default function Contact() {
             className="space-y-6"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
+            whileNotInView={{ opacity: 0, x: 50 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
+            viewport={{ amount: 0.2 }}
           >
             <div>
               <input

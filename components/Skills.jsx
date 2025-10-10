@@ -1,7 +1,21 @@
 import { motion } from 'framer-motion';
-import { staggerContainer, staggerChild } from '../utils/motionVariants';
+import { useState, useEffect } from 'react';
+import { staggerContainer, staggerContainerReverse, staggerChild } from '../utils/motionVariants';
 
 export default function Skills() {
+  const [scrollDirection, setScrollDirection] = useState('down');
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setScrollDirection(currentScrollY > lastScrollY ? 'down' : 'up');
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
   const skills = [
     { name: "Financial Auditing", level: 95 },
     { name: "Risk Assessment", level: 90 },
@@ -18,17 +32,19 @@ export default function Skills() {
           className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-16 text-gray-900 dark:text-white"
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
+          whileNotInView={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          viewport={{ amount: 0.2 }}
         >
           Skills
         </motion.h2>
         <motion.div 
           className="grid md:grid-cols-2 gap-8"
-          variants={staggerContainer}
+          variants={scrollDirection === 'down' ? staggerContainer : staggerContainerReverse}
           initial="initial"
           whileInView="animate"
-          viewport={{ once: true }}
+          whileNotInView="initial"
+          viewport={{ amount: 0.2 }}
         >
           {skills.map((skill, index) => (
             <motion.div 
@@ -45,8 +61,9 @@ export default function Skills() {
                   className="bg-accent-light dark:bg-accent-dark h-3 rounded-full"
                   initial={{ width: 0 }}
                   whileInView={{ width: `${skill.level}%` }}
+                  whileNotInView={{ width: 0 }}
                   transition={{ duration: 1, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  viewport={{ amount: 0.2 }}
                 ></motion.div>
               </div>
             </motion.div>
