@@ -159,7 +159,7 @@ export default function Hero() {
         </div>
 
         {/* Desktop Profile Image */}
-        <div className="hidden md:flex w-1/2 items-center justify-center p-8">
+        <div className="hidden md:flex w-1/2 items-center justify-center p-8 overflow-hidden" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 19% 100%)' }}>
           <motion.div 
             className="relative"
             initial={{ opacity: 0, scale: 0.8 }}
